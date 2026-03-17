@@ -1,0 +1,1199 @@
+Function 点(x, y)
+    Tap x, y
+    Delay 100
+End Function
+Function 延迟(时间)
+    Dim s = 随机数(时间, 时间 + 80)
+    Delay s
+End Function
+Function 输出(i)
+    ShowMessage i,1000,0,720
+    TracePrint i
+End Function
+Function 点击延迟(X, Y, Z)
+    Dim s
+    s = 随机数(20, 150)
+    Touch X + 随机数(-5, 5), Y + 随机数(-5, 5), s
+    Delay Z + 随机数(50, 80)
+End Function
+Function 滑动(x1,y1,x2,y2,时间,模式)
+    '模式0=全部随机,模式1=Y固定,模式2=X固定
+    Dim aa
+    aa = 随机数(20, 150)
+    Select Case 模式
+    Case 0
+        TouchDown x1 + 随机数(-5, 5), y1 + 随机数(-5, 5), 1
+        延迟 aa
+        TouchMove x2 + 随机数(-5, 5), y2 + 随机数(-5, 5), 1, 时间
+        延迟 aa
+        TouchUp 1
+        延迟 时间
+    Case 1
+        TouchDown x1 + 随机数(-5, 5), y1, 1
+        延迟 aa
+        TouchMove x2 + 随机数(-5, 5), y2, 1, 时间
+        延迟 aa
+        TouchUp 1
+        延迟 时间
+    Case 2
+        TouchDown x1, y1 + 随机数(-5, 5), 1
+        延迟 aa
+        TouchMove x2, y2 + 随机数(-5, 5), 1, 时间
+        延迟 aa
+        TouchUp 1
+        延迟 时间
+    End Select
+End Function
+Function 随机数多个(数值1, 数值2, 数量, 去重)
+    Dim 数组(),临时
+    If 去重 = 1 Then 
+        Do
+            If 数值1 > 数值2 Then 
+                临时 = Int(((数值1 - 数值2 + 1) * Rnd()) + 数值2)
+            Else 
+                临时 = Int(((数值2 - 数值1 + 1) * Rnd()) + 数值1)
+            End If
+            If 遍历数组(数组, 临时) = False Then 
+                数组(UBOUND(数组) + 1) = 临时
+            End If
+            If UBOUND(数组) = 数量 - 1 Then 
+                随机数多个 = 数组
+                Exit Function
+            End If
+        Loop
+    Else 
+        For i = 0 To 数量 - 1
+            If 数值1 > 数值2 Then 
+                数组(i) = Int(((数值1 - 数值2 + 1) * Rnd()) + 数值2)
+            Else 
+                数组(i) = Int(((数值2 - 数值1 + 1) * Rnd()) + 数值1)
+            End If
+        Next
+        随机数多个 = 数组
+    End If
+End Function
+Function 遍历数组(数组,数值)
+    遍历数组 = False
+    For i = 0 To UBOUND(数组)
+        If 数组(i) = 数值 Then 
+            遍历数组 = true
+            Exit Function
+        End If
+    Next
+End Function
+Function 随机数(数值1,数值2)
+    If 数值1 > 数值2 Then 
+        随机数 = Int(((数值1 - 数值2 + 1) * Rnd()) + 数值2)
+    Else 
+        随机数 = Int(((数值2 - 数值1 + 1) * Rnd()) + 数值1)
+    End If
+End Function
+Function 多点找色(数组, 点击次数)
+Dim IntX, intY
+    For 1
+        多点找色 = False
+        FindMultiColor 数组(0), 数组(1), 数组(2), 数组(3), 数组(4), 数组(5), 数组(6), 数组(7), IntX, intY
+        If intX > -1 Then 
+            多点找色 = True
+            if 点击次数 = 1 
+                Tap intX, intY
+            End If
+            if 点击次数 = 2 
+                Tap intX, intY
+                Delay 100
+                Tap intX, intY
+            End If
+            Exit Function
+             
+        End If
+        Delay 10
+    Next	
+End Function//延迟找色点击，表示5秒內找到则认为多点找色=true
+Function 多点比色(数组, 点击次数)
+dim IntX, intY
+    For 20
+        多点比色 = False  
+        If CmpColorEx(数组(0), 数组(1)) = 1 Then
+            多点比色 = True            
+            Delay 500
+            If 点击次数 = 1 Then 
+                Tap 数组(2),数组(3)	
+            End If
+            If 点击次数 = 2 Then 
+                Tap 数组(2), 数组(3)
+                Delay 100
+                Tap 数组(2), 数组(3)	
+            End If
+            Exit Function
+        End If
+        Delay 10
+    Next 
+End Function//延迟比色带点击，表示5秒內找到则认为多点比色=true
+Function 找图(数组, 点击次数)
+dim IntX, intY
+    For 20
+        找图 = False
+        findpic 数组 (0), 数组(1), 数组(2), 数组(3), 数组(4), 数组(5), 数组(6), 数组(7), IntX, intY
+        If intX > -1 Then           
+            找图 = True
+            If 点击次数 = 1 Then 
+                Tap IntX, intY	
+            End If
+            If 点击次数 = 2 Then 
+                Tap IntX, intY
+                Delay 100
+                Tap IntX, intY	
+            End If
+            Exit Function
+        End If
+        Delay 10
+    Next 
+End Function//延迟找图带
+Function 区域找色(数组)
+dim IntX, intY
+    区域找色 = False 
+    FindColor 数组(0), 数组(1), 数组(2), 数组(3), 数组(4), 数组(5), 数组(6), IntX, intY
+    If intX > -1 Then 
+        区域找色 = True        
+    End If
+    Delay 100
+End Function
+Function 识字点击(x1, y1, x2, y2, 字, 点击)
+    Dim 内容,返回值(),x, y
+    内容 = OcrEx(x1, y1, x2, y2)
+    For Each 序号 , 值  In 内容
+        For Each 名字 , 数据 In 值
+            If 名字 = "text" Then 
+                If 数据 <> "" Then 
+                    If UTF8.InStr(1, 数据, 字) > 0 Then 
+                        x = 值["x"] + 值 ["w"] / 2
+                        y = 值["y"] + 值 ["h"] / 2
+                        If 点击 = 1 Then 
+                            Tap x, y
+                            延迟 1000
+                        End If
+                        识字点击 = {x, y}
+                        Exit Function
+                    End If
+                End If
+            End If
+        Next	
+    Next
+    识字点击 = False
+End Function
+Function 识别数字和文字(x1, y1, x2, y2)
+
+    Dim 内容,返回值()
+    内容 = OcrEx(x1, y1, x2, y2)
+    For Each 序号 , 值  In 内容
+        For Each 名字 , 数据 In 值
+            If 名字 = "text" Then 
+                If 数据 <> "" Then 
+                    返回值( UBound (返回值)+1 ) =数据
+                End If
+            End If
+        Next	
+    Next
+    If UBOUND(返回值) = -1 Then 
+        识别数字和文字 = False
+    Else 
+        识别数字和文字 = Join(返回值 ,"丨")
+    End If
+	
+End Function
+Function 获取时间戳(位数)
+//位数=10精确到秒，位数=13精确到耗秒
+	 Dim 当前时间=time()
+	 //TracePrint 当前时间
+	 If 位数 = 10 Then 
+	 	 获取时间戳=当前时间
+	 End If
+	If 位数 = 13 Then 
+	 	 获取时间戳=当前时间 & "000"
+	 End If
+End Function
+Function 找多图点击(数据,点击次数)
+    Dim intX,intY
+    KeepCapture
+    For j = 1 To UBOUND(数据) + 1
+        FindPic 数据[j][1], 数据[j][2], 数据[j][3], 数据[j][4], 数据[j][5], 数据[j][6], 数据[j][7], 数据[j][8], intX, intY
+        If intX > -1 Then
+            
+            找多图点击 = True
+            if 点击次数 = 1 
+                Tap intX, intY
+                Delay 500
+            End If
+            找多图点击 = True
+            Exit For
+        End If
+    Next
+    ReleaseCapture
+End Function
+Function 替换字符(原字符串, 查找字符, 替换字符)
+    Dim 结果, i, 当前字符
+    结果 = ""
+    
+    For i = 1 to Len(原字符串)
+        当前字符 = Mid(原字符串, i, 1)
+        If 当前字符 = 查找字符 Then
+            结果 = 结果 & 替换字符
+        Else
+            结果 = 结果 & 当前字符
+        End If
+    Next
+    替换字符 = 结果
+End Function
+Function 摇杆寻路(x1, y1,x2, y2,x,y,误差,当前地图位置)
+    Dim x坐标,y坐标,角色坐标(),识别坐标  
+    Dim 前往地图数据
+    Do    
+        识别坐标 = 识别数字和文字(x1, y1, x2, y2)
+        前往地图数据 = 地图位置(1298,37,1384,63)
+        角色坐标 = Split(识别坐标, ":")
+        x坐标 =CInt(角色坐标(0))
+        y坐标 =CInt(角色坐标(1))
+        TracePrint x坐标&","&y坐标
+        If CStr(前往地图数据) <> 当前地图位置 Then 
+        	输出"已切换地图"
+            Exit Function
+        End If
+        If Abs(x坐标 - x) <= 误差 and Abs(y坐标 - y) <= 误差 Then 
+            输出"到坐标附近寻路结束"
+            Exit Function
+        End If
+        If x坐标 > x and y坐标 > y Then 
+            Swipe 228, 226, 288,143, 100
+            延迟 300 
+        ElseIf x坐标 < x and y坐标 < y Then
+            Swipe 228, 226, 154,296, 100
+            延迟 300
+        ElseIf x坐标 < x  Then
+            Swipe 228, 226, 231,300, 100
+            延迟 300
+        ElseIf x坐标 > x Then
+            Swipe 228, 226, 232, 144, 100
+            延迟 300
+        ElseIf y坐标 < y  Then
+            Swipe 228, 226, 141,225, 100
+            延迟 300
+        ElseIf y坐标 > y Then
+            Swipe 228, 226, 298,224, 100
+            延迟 300
+        End If  
+    loop
+End Function
+
+Function 走路摇杆寻路(x1, y1,x2, y2,x,y,误差,当前地图位置)
+    Dim x坐标,y坐标,角色坐标(),识别坐标  
+    Dim 前往地图数据
+    Do    
+        识别坐标 = 识别数字和文字(x1, y1, x2, y2)
+        前往地图数据 = 地图位置(654,1142,683,1262)
+        角色坐标 = Split(识别坐标, ":")
+        x坐标 =CInt(角色坐标(0))
+        y坐标 =CInt(角色坐标(1))
+        TracePrint x坐标&","&y坐标
+        If CStr(前往地图数据) <> 当前地图位置 Then 
+        	走路摇杆寻路 = True
+        	输出"已切换地图"
+            Exit Function
+        End If
+        Dim 是否活着 = 判断是否活着()
+        If 是否活着 = False Then 
+        	输出 "已经死了，不跑了"
+        	走路摇杆寻路 = False
+        	Delay 1000
+            Exit Function
+        End If
+        If Abs(x坐标 - x) <= 误差 and Abs(y坐标 - y) <= 误差 Then 
+            输出"到坐标附近寻路结束"
+            Exit Function
+        End If
+        If x坐标 < x  Then
+            Swipe 120, 123, 118,170, 100
+            延迟 100
+        ElseIf x坐标 > x Then
+            Swipe 120, 123, 119, 55, 100
+            延迟 100
+        ElseIf y坐标 < y  Then
+            Swipe 120, 123, 62,110, 100
+            延迟 100
+        ElseIf y坐标 > y Then
+            Swipe 120, 123, 190,114, 100
+            延迟 100
+        End If  
+    loop
+End Function
+
+
+Function 随机到坐标附近(x1, y1,x2, y2,x,y,误差,数组)
+    Dim x坐标,y坐标,角色坐标(),识别坐标   
+    Do
+        识别坐标 = 识别数字和文字(x1, y1,x2, y2)
+    角色坐标 = Split(识别坐标, ":")
+    x坐标 =CInt(角色坐标(0))
+    y坐标 =CInt(角色坐标(1))	
+        If Abs(x坐标 - x) <= 误差 and Abs(y坐标 - y) <= 误差 Then            
+            Exit Function
+        Else 
+            If 找图(数组, 1) Then 
+             延迟 200
+             End If           
+	 	
+        End If
+    loop	 
+End Function
+Function 现在坐标(x1, y1,x2, y2)	
+    Dim x坐标,y坐标,角色坐标(),识别坐标        
+    识别坐标 = 识别数字和文字(x1, y1,x2, y2)
+    现在坐标 = Split(识别坐标, ":") 
+End Function
+Function 仅识别X坐标(x1, y1,x2, y2)	
+    Dim x坐标,y坐标,角色坐标(),识别坐标        
+    识别坐标 = 识别数字和文字(x1, y1,x2, y2)
+    仅识别X坐标 = 识别坐标
+End Function
+Function 地图位置(x1, y1,x2, y2)
+    地图位置 = 识别数字和文字(x1, y1,x2, y2)
+End Function
+Function 计时转换秒(x1,y1,x2, y2)	
+    dim 计时时间(),识别计时,时,分,秒,转换秒
+    识别计时 = 识别数字和文字(x1, y1, x2, y2)    
+    If 识别计时 = false Then 
+        TracePrint "BOOS刷新了"
+        Exit Function
+    End If
+    识别计时 = 识别计时 & ": "
+    计时时间 = Split(识别计时, ":")
+    If UBOUND(计时时间) = 3 Then 
+        时 = 替换字符(计时时间(0), "Q", "0")
+        分 = 替换字符(计时时间(1), "Q", "0")
+        秒 = 替换字符(计时时间(2), "Q", "0")
+        TracePrint 时&":"&分	&":"&秒
+        计时转换秒 = 时 * 60 * 60 + 分 * 60+秒         	
+    End If   
+End Function
+Function 现在坐标2(x1, y1,x2, y2)	
+    Dim x坐标,y坐标,角色坐标(),识别坐标        
+    识别坐标 = 识别数字和文字(x1, y1,x2, y2)
+    现在坐标2 = Split(识别坐标, ",") 
+End Function
+
+
+Function 初始化移动图标()
+    Dim intYunX,intYunY
+    FindMultiColor 547,0,628,37,"83879E","-5|-14|84849A,-11|-3|83869C,-21|-3|82898F,-42|0|020E71,-53|12|101870,-57|9|1B6197",0,0.9,intYunX,intYunY
+    If intYunX > -1 And intYunY > -1 Then
+        TouchDown intYunX, intYunY, 2
+        Delay 1000
+        TouchDown 590, 58, 2
+        TouchMove 200, 50, 2, 200
+        TouchUp 2
+    End If
+End Function
+
+
+Function 切换锁定人物
+    Dim 当前设置
+    当前设置 = 识别数字和文字(600,7,651,42)
+    If Cstr(当前设置) = "任务" Then 
+        Delay 1000
+        //点击转换按纽//
+        Tap 574, 18
+    End If
+End Function
+
+Function 切换锁定任务
+    Dim 当前设置
+    当前设置 = 识别数字和文字(600,7,651,42)
+    If Cstr(当前设置) = "人物" Then 
+        Delay 1000
+        //点击转换按纽//
+        Tap 574, 18
+    End If
+End Function
+
+Function 沙巴克摇杆寻路(x1, y1,x2, y2,x,y,误差,当前地图位置)
+    Dim x坐标,y坐标,角色坐标(),识别坐标  
+    Dim 前往地图数据
+    Dim 上次x : 上次x = -1  
+    Dim 上次y : 上次y = -1
+    Dim 原地不动计数 : 原地不动计数 = 0
+    Dim 当前x, 当前y
+    Dim maxNum=3,minNum=0
+    Do    
+        识别坐标 = 识别数字和文字(x1, y1, x2, y2)
+        前往地图数据 = 地图位置(653,1142,682,1263)
+        角色坐标 = Split(识别坐标, ":")
+        x坐标 =CInt(角色坐标(0))
+        y坐标 =CInt(角色坐标(1))
+        TracePrint x坐标&","&y坐标
+        当前x = CInt(角色坐标(0)) : 当前y = CInt(角色坐标(1))
+        If CStr(前往地图数据) <> 当前地图位置 Then 
+        	输出"已切换地图"
+            Exit Function
+        End If
+        If 当前x = 上次x-1 or 当前y = 上次y-1 Then
+            原地不动计数 = 原地不动计数 + 1
+            If 原地不动计数 >= 3 Then
+                TracePrint "沙墙/人群卡，随机退脱"
+                Randomize
+                Dim 退方向 = Int((maxNum - minNum + 1) * Rnd() + minNum)  
+                Select Case 退方向
+                    Case 0: Swipe 228,226,228,156,150  // 上退（皇宫常见）
+                    Case 1: Swipe 228,226,228,296,150  // 下退
+                    Case 2: Swipe 228,226,158,226,150  // 左退（大门侧）
+                    Case 3: Swipe 228,226,298,226,150  // 右退
+                End Select
+                原地不动计数 = 0
+            End If
+        Else 
+        	原地不动计数 = 0
+        End If
+        If Abs(x坐标 - x) <= 误差 and Abs(y坐标 - y) <= 误差 Then 
+            输出"到坐标附近寻路结束"
+            Exit Function
+        End If
+        If x坐标 > x and y坐标 > y Then 
+            Swipe 228, 226, 288,143, 100
+            延迟 100 
+        ElseIf x坐标 < x and y坐标 < y Then
+            Swipe 228, 226, 154,296, 100
+            延迟 100
+        ElseIf x坐标 < x  Then
+            Swipe 228, 226, 231,300, 100
+            延迟 100
+        ElseIf x坐标 > x Then
+            Swipe 228, 226, 232, 144, 100
+            延迟 100
+        ElseIf y坐标 < y  Then
+            Swipe 228, 226, 141,225, 100
+            延迟 100
+        ElseIf y坐标 > y Then
+            Swipe 228, 226, 298,224, 100
+            延迟 100
+        End If
+    loop
+End Function
+
+
+Function 朱星轮盘寻路kimi(x1, y1, x2, y2, x, y, 误差, 当前地图位置)
+    Dim 识别坐标, 角色坐标, 前往地图数据
+    Dim x坐标, y坐标, 当前x, 当前y
+    Dim 上次x, 上次y, 前次x, 前次y
+    Dim 循环计数, 微步次数, 吸附次数
+    Dim 摇杆中心x, 摇杆中心y, 最大摇杆距离
+    Dim 实际误差, 强制吸附模式
+    Dim 执行轮盘寻路  // 替代 Continue Do 的标记变量
+    
+    // 误差处理
+    If 误差 < 1 Then
+        实际误差 = 0
+        强制吸附模式 = True
+    Else
+        实际误差 = 误差
+        强制吸附模式 = False
+    End If
+    
+    // 方向修正配置
+    Dim 交换XY轴 : 交换XY轴 = True
+    Dim 反转X轴  : 反转X轴 = True
+    Dim 反转Y轴  : 反转Y轴 = False
+    
+    摇杆中心x = 228
+    摇杆中心y = 226
+    最大摇杆距离 = 35
+    
+    上次x = -1 : 上次y = -1
+    前次x = -1 : 前次y = -1
+    循环计数 = 0
+    微步次数 = 0
+    吸附次数 = 0
+    
+    Do
+        循环计数 = 循环计数 + 1
+        执行轮盘寻路 = True  // 默认执行，特殊情况设为False
+        识别坐标 = 识别数字和文字(x1, y1, x2, y2)
+        
+        角色坐标 = Split(识别坐标, ":")
+        x坐标 = CInt(角色坐标(0))
+        y坐标 = CInt(角色坐标(1))
+        当前x = x坐标 : 当前y = y坐标
+            
+        Dim dx : dx = Abs(当前x - x)
+        Dim dy : dy = Abs(当前y - y)
+        Dim 曼哈顿距离 : 曼哈顿距离 = dx + dy
+            
+        TracePrint "当前:" & 当前x & "," & 当前y & " 距离:" & 曼哈顿距离
+            
+        前往地图数据 = 地图位置(653, 1142, 682, 1263)
+        If CStr(前往地图数据) <> 当前地图位置 Then 
+        	TracePrint "已切换地图"
+        	朱星轮盘寻路kimi = True
+            Exit Function
+        End If
+        
+        Dim 是否活着 = 判断是否活着()
+        If 是否活着 = False Then 
+        	输出 "已经死了，不跑了"
+        	朱星轮盘寻路kimi = False
+        	Delay 1000
+            Exit Function
+        End If
+        
+        // 到达判定
+        If dx <= 实际误差 And dy <= 实际误差 Then 
+            Exit Function
+        End If
+            
+        If 强制吸附模式 And 曼哈顿距离 <= 1 Then
+            TracePrint "吸附完成"
+            Exit Function
+        End If
+            
+        If 循环计数 > 50 Then
+            TracePrint "循环过多强制结束"
+            Exit Function
+        End If
+            
+        // ==================== 极近距离微步吸附 ====================
+        If 强制吸附模式 And 曼哈顿距离 <= 3 And 曼哈顿距离 > 0 Then
+            吸附次数 = 吸附次数 + 1
+            If 吸附次数 > 5 Then
+                TracePrint "吸附超时"
+                Exit Function
+            End If
+                
+            TracePrint ">>> 微步吸附:" & 吸附次数
+                
+            Dim 微步x, 微步y
+            微步x = 摇杆中心x
+            微步y = 摇杆中心y
+                
+            If dx > 0 Then
+                If x > 当前x Then 
+                    微步x = 摇杆中心x + 1
+                Else 
+                    微步x = 摇杆中心x - 1
+                End If
+            End If
+            If dy > 0 Then
+                If y > 当前y Then 
+                    微步y = 摇杆中心y + 1
+                    Else 微步y = 摇杆中心y - 1
+                End If
+            End If
+                
+            Swipe 摇杆中心x, 摇杆中心y, 微步x, 微步y, 50
+            Delay 800
+                
+            // 更新历史
+            前次x = 上次x
+            前次y = 上次y
+            上次x = 当前x
+            上次y = 当前y
+                
+            // 微步后跳过本轮轮盘寻路，直接继续循环检测
+            执行轮盘寻路 = False
+        End If
+            
+        // ==================== 震荡检测 ====================
+        If 执行轮盘寻路 And 前次x >= 0 Then
+            If (当前x = 前次x And 当前y = 前次y) And (当前x <> 上次x Or 当前y <> 上次y) Then
+                TracePrint "检测到震荡"
+                    
+                If 强制吸附模式 And 曼哈顿距离 <= 2 Then
+                    Exit Function
+                End If
+                    
+                微步次数 = 微步次数 + 1
+                If 微步次数 >= 3 Then 
+                    If 强制吸附模式 And 曼哈顿距离 <= 3 Then
+                        Exit Function
+                    End If
+                End If
+                    
+                // 震荡脱困
+                Randomize
+                Swipe 摇杆中心x, 摇杆中心y, 摇杆中心x + Int(Rnd()*6)-3, 摇杆中心y + Int(Rnd()*6)-3, 50
+                Delay 800
+                    
+                上次x = -1 : 上次y = -1
+                前次x = -1 : 前次y = -1
+                执行轮盘寻路 = False
+            End If
+        End If
+            
+        // ==================== 轮盘矢量寻路 ====================
+        If 执行轮盘寻路 Then
+            Dim 地图dx, 地图dy
+            Dim 屏幕向量X, 屏幕向量Y
+            Dim 距离, 比例
+            Dim 摇杆目标x, 摇杆目标y
+                
+            地图dx = x - 当前x
+            地图dy = y - 当前y
+                
+            // 方向变换
+            If 交换XY轴 Then
+                屏幕向量X = 地图dy
+                屏幕向量Y = 地图dx
+            Else
+                屏幕向量X = 地图dx
+                屏幕向量Y = 地图dy
+            End If
+            If 反转X轴 Then 屏幕向量X = -屏幕向量X
+            If 反转Y轴 Then 屏幕向量Y = -屏幕向量Y
+                
+            距离 = Sqr(地图dx * 地图dx + 地图dy * 地图dy)
+                
+            // 动态摇杆距离
+            Dim 当前摇杆距离
+            If 强制吸附模式 Then
+                If 距离 > 20 Then
+                    当前摇杆距离 = 20
+                ElseIf 距离 > 10 Then
+                    当前摇杆距离 = 10
+                ElseIf 距离 > 5 Then
+                    当前摇杆距离 = 5
+                Else
+                    当前摇杆距离 = 2
+                End If
+            Else
+                If 距离 > 30 Then
+                    当前摇杆距离 = 最大摇杆距离
+                ElseIf 距离 > 10 Then
+                    当前摇杆距离 = 20
+                Else
+                    当前摇杆距离 = 10
+                End If
+            End If
+                
+            If 距离 > 0 Then
+                比例 = 当前摇杆距离 / 距离
+            Else
+                比例 = 0
+            End If
+                
+            摇杆目标x = 摇杆中心x + 屏幕向量X * 比例
+            摇杆目标y = 摇杆中心y + 屏幕向量Y * 比例
+                
+            // 边界限制
+            Dim 实际向量距离
+            实际向量距离 = Sqr((摇杆目标x - 摇杆中心x)^2 + (摇杆目标y - 摇杆中心y)^2)
+            If 实际向量距离 > 最大摇杆距离 Then
+                比例 = 最大摇杆距离 / 实际向量距离
+                摇杆目标x = 摇杆中心x + (摇杆目标x - 摇杆中心x) * 比例
+                摇杆目标y = 摇杆中心y + (摇杆目标y - 摇杆中心y) * 比例
+            End If
+                
+            Swipe 摇杆中心x, 摇杆中心y, Int(摇杆目标x), Int(摇杆目标y), 60
+                
+            If 强制吸附模式 And 距离 < 10 Then
+                Delay 800
+            Else
+                Delay 300
+            End If
+                
+            // 更新历史坐标
+            前次x = 上次x
+            前次y = 上次y
+            上次x = 当前x
+            上次y = 当前y
+        End If
+    Loop
+End Function
+
+Function 沙巴克轮盘寻路kimi(x1, y1, x2, y2, x, y, 误差, 当前地图位置)
+    Dim 识别坐标, 角色坐标, 前往地图数据
+    Dim x坐标, y坐标, 当前x, 当前y
+    Dim 上次x, 上次y, 前次x, 前次y
+    Dim 循环计数, 微步次数, 吸附次数
+    Dim 摇杆中心x, 摇杆中心y, 最大摇杆距离
+    Dim 实际误差, 强制吸附模式
+    Dim 执行轮盘寻路  // 替代 Continue Do 的标记变量
+    
+    // 误差处理
+    If 误差 < 1 Then
+        实际误差 = 0
+        强制吸附模式 = True
+    Else
+        实际误差 = 误差
+        强制吸附模式 = False
+    End If
+    
+    // 方向修正配置
+    Dim 交换XY轴 : 交换XY轴 = True
+    Dim 反转X轴  : 反转X轴 = True
+    Dim 反转Y轴  : 反转Y轴 = False
+    
+    摇杆中心x = 228
+    摇杆中心y = 226
+    最大摇杆距离 = 35
+    
+    上次x = -1 : 上次y = -1
+    前次x = -1 : 前次y = -1
+    循环计数 = 0
+    微步次数 = 0
+    吸附次数 = 0
+    
+    Do
+        循环计数 = 循环计数 + 1
+        执行轮盘寻路 = True  // 默认执行，特殊情况设为False
+        识别坐标 = 识别数字和文字(x1, y1, x2, y2)
+        
+        角色坐标 = Split(识别坐标, ":")
+        x坐标 = CInt(角色坐标(0))
+        y坐标 = CInt(角色坐标(1))
+        当前x = x坐标 : 当前y = y坐标
+            
+        Dim dx : dx = Abs(当前x - x)
+        Dim dy : dy = Abs(当前y - y)
+        Dim 曼哈顿距离 : 曼哈顿距离 = dx + dy
+            
+        TracePrint "当前:" & 当前x & "," & 当前y & " 距离:" & 曼哈顿距离
+            
+        前往地图数据 = 地图位置(653, 1142, 682, 1263)
+        If CStr(前往地图数据) <> 当前地图位置 Then 
+        	TracePrint "已切换地图"
+        	沙巴克轮盘寻路kimi = True
+            Exit Function
+        End If
+        
+        If x坐标 > 360 and x坐标 < 380 Then 
+            TracePrint "我不应该在这"
+            Delay 1000	
+            回城()
+            Delay 1000
+            RestartScript()
+        End If
+        
+        Dim 是否活着 = 判断是否活着()
+        If 是否活着 = False Then 
+        	输出 "已经死了，不跑了"
+        	沙巴克轮盘寻路kimi = False
+        	Delay 1000
+            Exit Function
+        End If
+        
+        // 到达判定
+        If dx <= 实际误差 And dy <= 实际误差 Then 
+            Exit Function
+        End If
+            
+        If 强制吸附模式 And 曼哈顿距离 <= 1 Then
+            TracePrint "吸附完成"
+            Exit Function
+        End If
+            
+        If 循环计数 > 50 Then
+            TracePrint "循环过多强制结束"
+            Exit Function
+        End If
+            
+        // ==================== 极近距离微步吸附 ====================
+        If 强制吸附模式 And 曼哈顿距离 <= 3 And 曼哈顿距离 > 0 Then
+            吸附次数 = 吸附次数 + 1
+            If 吸附次数 > 5 Then
+                TracePrint "吸附超时"
+                Exit Function
+            End If
+                
+            TracePrint ">>> 微步吸附:" & 吸附次数
+                
+            Dim 微步x, 微步y
+            微步x = 摇杆中心x
+            微步y = 摇杆中心y
+                
+            If dx > 0 Then
+                If x > 当前x Then 
+                    微步x = 摇杆中心x + 1
+                Else 
+                    微步x = 摇杆中心x - 1
+                End If
+            End If
+            If dy > 0 Then
+                If y > 当前y Then 
+                    微步y = 摇杆中心y + 1
+                    Else 微步y = 摇杆中心y - 1
+                End If
+            End If
+                
+            Swipe 摇杆中心x, 摇杆中心y, 微步x, 微步y, 50
+            Delay 800
+                
+            // 更新历史
+            前次x = 上次x
+            前次y = 上次y
+            上次x = 当前x
+            上次y = 当前y
+                
+            // 微步后跳过本轮轮盘寻路，直接继续循环检测
+            执行轮盘寻路 = False
+        End If
+            
+        // ==================== 震荡检测 ====================
+        If 执行轮盘寻路 And 前次x >= 0 Then
+            If (当前x = 前次x And 当前y = 前次y) And (当前x <> 上次x Or 当前y <> 上次y) Then
+                TracePrint "检测到震荡"
+                    
+                If 强制吸附模式 And 曼哈顿距离 <= 2 Then
+                    Exit Function
+                End If
+                    
+                微步次数 = 微步次数 + 1
+                If 微步次数 >= 3 Then 
+                    If 强制吸附模式 And 曼哈顿距离 <= 3 Then
+                        Exit Function
+                    End If
+                End If
+                    
+                // 震荡脱困
+                Randomize
+                Swipe 摇杆中心x, 摇杆中心y, 摇杆中心x + Int(Rnd()*6)-3, 摇杆中心y + Int(Rnd()*6)-3, 50
+                Delay 800
+                    
+                上次x = -1 : 上次y = -1
+                前次x = -1 : 前次y = -1
+                执行轮盘寻路 = False
+            End If
+        End If
+            
+        // ==================== 轮盘矢量寻路 ====================
+        If 执行轮盘寻路 Then
+            Dim 地图dx, 地图dy
+            Dim 屏幕向量X, 屏幕向量Y
+            Dim 距离, 比例
+            Dim 摇杆目标x, 摇杆目标y
+                
+            地图dx = x - 当前x
+            地图dy = y - 当前y
+                
+            // 方向变换
+            If 交换XY轴 Then
+                屏幕向量X = 地图dy
+                屏幕向量Y = 地图dx
+            Else
+                屏幕向量X = 地图dx
+                屏幕向量Y = 地图dy
+            End If
+            If 反转X轴 Then 屏幕向量X = -屏幕向量X
+            If 反转Y轴 Then 屏幕向量Y = -屏幕向量Y
+                
+            距离 = Sqr(地图dx * 地图dx + 地图dy * 地图dy)
+                
+            // 动态摇杆距离
+            Dim 当前摇杆距离
+            If 强制吸附模式 Then
+                If 距离 > 20 Then
+                    当前摇杆距离 = 20
+                ElseIf 距离 > 10 Then
+                    当前摇杆距离 = 10
+                ElseIf 距离 > 5 Then
+                    当前摇杆距离 = 5
+                Else
+                    当前摇杆距离 = 2
+                End If
+            Else
+                If 距离 > 30 Then
+                    当前摇杆距离 = 最大摇杆距离
+                ElseIf 距离 > 10 Then
+                    当前摇杆距离 = 20
+                Else
+                    当前摇杆距离 = 10
+                End If
+            End If
+                
+            If 距离 > 0 Then
+                比例 = 当前摇杆距离 / 距离
+            Else
+                比例 = 0
+            End If
+                
+            摇杆目标x = 摇杆中心x + 屏幕向量X * 比例
+            摇杆目标y = 摇杆中心y + 屏幕向量Y * 比例
+                
+            // 边界限制
+            Dim 实际向量距离
+            实际向量距离 = Sqr((摇杆目标x - 摇杆中心x)^2 + (摇杆目标y - 摇杆中心y)^2)
+            If 实际向量距离 > 最大摇杆距离 Then
+                比例 = 最大摇杆距离 / 实际向量距离
+                摇杆目标x = 摇杆中心x + (摇杆目标x - 摇杆中心x) * 比例
+                摇杆目标y = 摇杆中心y + (摇杆目标y - 摇杆中心y) * 比例
+            End If
+                
+            Swipe 摇杆中心x, 摇杆中心y, Int(摇杆目标x), Int(摇杆目标y), 100
+                
+            If 强制吸附模式 And 距离 < 10 Then
+                Delay 800
+            Else
+                Delay 300
+            End If
+                
+            // 更新历史坐标
+            前次x = 上次x
+            前次y = 上次y
+            上次x = 当前x
+            上次y = 当前y
+        End If
+    Loop
+End Function
+
+
+Function 判断是否活着
+	Dim 是否活着,result
+	是否活着 = 识别数字和文字(360,546,382,642)
+	result = InStr(1, CStr(是否活着), "复活")
+	If result < 1 Then 
+		TracePrint "没死"
+    	判断是否活着 = True
+	Else 
+		TracePrint "死了"
+    	判断是否活着 = False
+	End If
+End Function
+
+Function 判断是否自动战斗中
+	Dim 自动战斗中,result
+	自动战斗中 = 识别数字和文字(202,692,248,827)
+	result = InStr(1, CStr(自动战斗中), "动")
+	TracePrint 自动战斗中
+    If result < 1 Then 
+        判断是否自动战斗中 = False
+    Else 
+        判断是否自动战斗中 = True
+    End If
+End Function
+
+
+Function 开启自动战斗
+    If 判断是否自动战斗中() = False Then 
+        Tap 463,1088
+    End If
+End Function
+	
+Function 关闭自动战斗
+    If 判断是否自动战斗中() = True Then 
+        Tap 463,1088
+    End If
+End Function
+
+Function 回城
+    Dim intX,intY
+    FindMultiColor 156,585,205,821,"38CD98","-2|5|2AA377,-7|12|0A692C",1,0.9,intX,intY
+    If intX > -1 And intY > -1 Then
+        tap intX,intY
+    End If
+End Function
+
+Function Tap双击(x, y, 偏移)
+    Dim ox : ox = 取随机整数(-偏移, 偏移)
+    Dim oy : oy = 取随机整数(-偏移, 偏移)
+    
+    Tap x + ox, y + oy
+    Delay 160 + Rnd() * 80          // 关键间隔：160~240ms
+    
+    ox = 取随机整数(-偏移, 偏移)
+    oy = 取随机整数(-偏移, 偏移)
+    
+    Tap x + ox, y + oy
+    TracePrint "Tap 双击完成"
+End Function
+
+Function 取随机整数(最小值, 最大值)
+    // 确保最小值 <= 最大值
+    If 最小值 > 最大值 Then
+        Dim temp : temp = 最小值
+        最小值 = 最大值
+        最大值 = temp
+    End If
+    取随机整数 = Int((最大值 - 最小值 + 1) * Rnd() + 最小值)
+End Function
+
+
+Function 领取邮件
+	Delay 2000
+	//点击邮件//
+	Tap 261, 389
+	Delay 2000
+	//点击全部提取//
+	Tap 129, 308
+	Delay 2000
+	//点击关闭//
+	Tap 611,1086
+End Function
+
+Function 材料组摇杆寻路(x1, y1,x2, y2,x,y,误差,当前地图位置)
+    Dim x坐标,y坐标,角色坐标(),识别坐标  
+    Dim 前往地图数据
+    Do    
+        识别坐标 = 识别数字和文字(x1, y1, x2, y2)
+        前往地图数据 = 地图位置(1298,37,1384,63)
+        角色坐标 = Split(识别坐标, ":")
+        x坐标 =CInt(角色坐标(0))
+        y坐标 =CInt(角色坐标(1))
+        TracePrint x坐标&","&y坐标
+        If CStr(前往地图数据) <> 当前地图位置 Then 
+            输出"已切换地图"
+            Exit Function
+        End If
+        If Abs(x坐标 - x) <= 误差 and Abs(y坐标 - y) <= 误差 Then 
+            输出"到坐标附近寻路结束"
+            Exit Function
+        End If
+        If x坐标 > x and y坐标 > y Then 
+            Swipe 201,463, 178,443, 100
+            延迟 400 
+        ElseIf x坐标 < x and y坐标 < y Then
+            Swipe 252,511, 268,530, 100
+            延迟 400
+        ElseIf x坐标 < x  Then
+            Swipe 258,486,289,488, 100
+            延迟 400
+        ElseIf x坐标 > x Then
+            Swipe 194,488,162,488,100
+            延迟 400
+        ElseIf y坐标 < y  Then
+            Swipe 225,527,224,544, 100
+            延迟 400
+        ElseIf y坐标 > y Then
+            Swipe 226,454,225,430, 100
+            延迟 400
+        End If  
+    loop
+End Function
+
+Function 材料组走路摇杆寻路(x1, y1,x2, y2,x,y,误差,当前地图位置)
+    Dim x坐标,y坐标,角色坐标(),识别坐标  
+    Dim 前往地图数据
+    Do    
+        识别坐标 = 识别数字和文字(x1, y1, x2, y2)
+        前往地图数据 = 地图位置(1298,37,1384,63)
+        角色坐标 = Split(识别坐标, ":")
+        x坐标 =CInt(角色坐标(0))
+        y坐标 =CInt(角色坐标(1))
+        TracePrint x坐标&","&y坐标
+        If CStr(前往地图数据) <> 当前地图位置 Then 
+            输出"已切换地图"
+            Exit Function
+        End If
+        If Abs(x坐标 - x) <= 误差 and Abs(y坐标 - y) <= 误差 Then 
+            输出"到坐标附近寻路结束"
+            Exit Function
+        End If
+        If x坐标 < x  Then
+            Swipe 141,601,151,601,60
+            延迟 500
+        ElseIf x坐标 > x Then
+            Swipe 83,598,72,599,60
+            延迟 500
+        ElseIf y坐标 < y  Then
+            Swipe 111,630,113,640,60
+            延迟 500
+        ElseIf y坐标 > y Then
+            Swipe 112,572,110,559,60
+            延迟 500
+        End If  
+    loop
+End Function
+
+Function 关闭导航
+    Delay 1000
+    //打开导航图标//
+    Tap 387, 1168
+    Delay 1000
+    Dim intX,intY
+    FindMultiColor 123,599,155,680,"0000FF","-5|12|0000FF,-5|52|0000FF",1,0.9,intX,intY
+    If intX > -1 And intY > -1 Then
+        Tap intX,intY
+    End If
+    //关闭导航图标//
+    Delay 1000
+    Tap 601, 1106
+End Function
+
+Function 开启导航
+    //开启自动导航//
+    Tap 394, 1166
+    Delay 1000
+    Dim intX,intY
+    FindMultiColor 125,595,154,682,"09E40F-101010","0|7|00FF00-101010,-5|34|00FF00,-9|63|00FF00",1,0.9,intX,intY
+    If intX > -1 And intY > -1 Then 
+        If CmpColorEx("301|330|29B8E5,300|333|2EB7DC,299|331|32CDF3",0.9) = 1 Then
+            TracePrint "已勾上自动随机"
+        Else
+            Tap 304,336
+        End If
+        If CmpColorEx("258|328|38CEF9,257|332|3CCEEE,254|331|32CDF3",0.9) = 1 Then
+            TracePrint "已勾上自动回城"
+        Else
+            Tap 260,335
+        End If
+        Delay 1000
+        Tap intX, intY
+        Delay 2000
+        //如果两秒以后巡航还在//
+        Dim intX2,intY2
+        FindMultiColor 586,1091,620,1117,"091255","-23|0|0D1C89,-27|0|0A259B",1,0.9,intX2,intY2
+        If intX2 > -1 And intY2 > -1 Then
+            Tap intX2,intY2
+        End If
+    End If
+End Function
+
+Function 打开小地图
+    Do
+    	Dim result
+        Dim 判断地图位置 = 识别数字和文字(597,1230,682,1272)
+        result = InStr(1, CStr(判断地图位置), "图")
+        If result > 1 Then 
+        	TracePrint "地图缩进去了"
+        	Tap 640,1254
+        	Delay 1000
+       	Else 
+       		//打开小地图//
+       		Tap 579, 1202
+       		Exit Do
+        End If
+    Loop
+End Function
+
+Function 确保小地图开启
+    Do
+    	Dim result
+        Dim 判断地图位置 = 识别数字和文字(597,1230,682,1272)
+        result = InStr(1, CStr(判断地图位置), "图")
+        If result > 1 Then 
+        	TracePrint "地图缩进去了"
+        	Tap 640,1254
+        	Delay 1000
+       	Else 
+       		Exit Do
+        End If
+    Loop
+End Function
+
+//排序并输出数组最小数//
+Function SortArrayAsc(arr)
+    Dim i, j, temp
+    For i = 0 To UBound(arr) - 1
+        For j = 0 To UBound(arr) - 1 - i
+            If arr(j) > arr(j + 1) Then
+                temp = arr(j)
+                arr(j) = arr(j + 1)
+                arr(j + 1) = temp
+            End If
+        Next
+    Next
+    SortArrayAsc = arr(0)
+End Function
+
+Function 关闭小地图
+    Dim intX,intY
+    FindMultiColor 599,1073,639,1100,"0C0CB6","-18|1|0B0B5B,-23|-3|0B0B62",1,0.9,intX,intY
+    If intX > -1 And intY > -1 Then
+        Tap intX,intY
+    End If
+End Function
+
